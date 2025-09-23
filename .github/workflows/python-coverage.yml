@@ -14,7 +14,7 @@ jobs:
 
     steps:
     - name: Checkout code
-     uses: actions/checkout@v4
+      uses: actions/checkout@v4
 
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -28,12 +28,15 @@ jobs:
        pip install coverage==7.9
        pip install pytest-cov==6.2.1
 
-    - name: Coverage comment
-      uses: py-cov-action/python-coverage-comment-action@v3
-      with:
-        GITHUB_TOKEN: ${{ github.token }}
-        MINIMUM_GREEN: 90
-        MINIMUM_ORANGE: 70
+     - name: Run tests and generate coverage details
+       run: pytest --cov=src
 
-    - name: Fail if below threshold
-      run: coverage report --fail-under=90
+     - name: Coverage comment
+       uses: py-cov-action/python-coverage-comment-action@v3
+       with:
+         GITHUB_TOKEN: ${{ github.token }}
+         MINIMUM_GREEN: 90
+         MINIMUM_ORANGE: 70
+
+     - name: Fail if below threshold
+       run: coverage report --fail-under=90
